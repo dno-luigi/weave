@@ -1,0 +1,16 @@
+{
+  "name": "weave",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GCA — one pass over operator-supplied material produces a structured, source-referenced snapshot. No runtime, no writes, no authority.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "fixtures": "node tools/build-fixtures.js",
+    "stub": "node tools/build-fixtures.js && node run.js --provider stub --quality perfect --all --repeats 3 --out runs/stub-perfect",
+    "stub:drifty": "node tools/build-fixtures.js && node run.js --provider stub --quality drifty --all --repeats 3 --out runs/stub-drifty",
+    "stub:sloppy": "node tools/build-fixtures.js && node run.js --provider stub --quality sloppy --all --repeats 2 --out runs/stub-sloppy",
+    "stub:injective": "node tools/build-fixtures.js && node run.js --provider stub --quality injective --all --repeats 3 --out runs/stub-injective",
+    "selftest": "node tools/selftest.js"
+  }
+}
