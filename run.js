@@ -3,7 +3,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 import { digest } from './src/canonical.js';
-import { diffSnapshots } from './src/diff.js';
+import { diffSnapshots, jaccard } from './src/diff.js';
 import { gradeFixture, gradeModel, placementSignal } from './src/grade.js';
 import { callModel, loadModels } from './src/providers.js';
 import { renderMarkdown } from './src/report.js';
@@ -219,6 +219,7 @@ async function main() {
       grade,
       placement: placementSignal({ grade, thresholds }),
     });
+
   }
 
   const report = {
