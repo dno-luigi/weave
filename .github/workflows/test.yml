@@ -1,0 +1,48 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selftest:
+    name: graders and stub sweep
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # The graders are the product: if they stop discriminating, nothing
+      # downstream means anything.
+      - name: Grader selftest
+        run: node tools/selftest.js
+
+      - name: Build fixtures
+        run: node tools/build-fixtures.js
+
+      # The stub provider answers from the fixture ground truth, so a green
+      # run says the harness and thresholds agree — not that a model passed.
+      - name: Stub sweep
+        run: node run.js --provider stub --all --repeats 2 --out runs/ci
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: runs/ci/
+          if-no-files-found: ignore
