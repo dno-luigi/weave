@@ -246,7 +246,7 @@ async function main() {
       provider === 'stub' ? 'real models: not called. Stub snapshots come from the fixture ground truth, so they test the graders, not a model.' : 'stub baseline: not run in this invocation.',
       'image citations: unverifiable as text; they require operator adjudication.',
       'cross-revision comparison: lives in ripple, not in this harness.',
-      'no network traces, no KV, no journal, no preference store, no deployment.',
+      'no network traces, no KV, no journal, no preference store, and no deployment of this run. The optional Worker entry (POST /validate) keeps no state and calls no model.',
     ],
     limitations: [
       'Citation integrity is mechanical. Everything else is measured, not judged: no model scores another model.',

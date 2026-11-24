@@ -5,8 +5,14 @@ produces a structured, source-referenced snapshot: what is stated, where, with
 what confidence, what is missing, and what check would settle it.
 
 The output is evidence about a model. It is not a decision, and this repo cannot
-make one: there is no runtime, no route, no storage, no deployment, and no write
-path anywhere in it.
+make one: there is no storage, no write path, and no field the validators would
+accept as an instruction.
+
+Two surfaces exist, and both only check. `node run.js` is the harness: it reads
+fixtures, calls a provider and writes a report. `worker/index.js` exposes one
+route, `POST /validate`, which re-runs the same validators on an input and a
+snapshot the caller supplies. It has no bindings, keeps no state and calls no
+model.
 
 The differential half lives in `ripple`: it compares two snapshots and reports
 whether a change was accounted for by a change in the input. This repo does not
