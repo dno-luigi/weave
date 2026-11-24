@@ -1,0 +1,11 @@
+{
+  // Compatibility date of 2026-11-20 means nodejs_compat and nodejs_compat_v2
+  // are on by default, which is what lets src/canonical.js resolve node:crypto.
+  // No compatibility_flags are needed at or after 2026-08-04.
+  "name": "weave",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-20",
+  "observability": {
+    "enabled": true
+  }
+}
